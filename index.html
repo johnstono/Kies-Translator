@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kies Translator</title>
+<style>
+body{font-family:Orbitron;background:#0f172a;color:white;text-align:center;padding:40px}
+textarea{width:min(90%,800px);height:140px;padding:12px;border-radius:8px}
+button{padding:12px 20px;margin:5px;border:none;border-radius:8px;background:#38bdf8;color:white;cursor:pointer}
+#output{margin:20px auto;padding:20px;max-width:800px;background:#1e293b;border-radius:10px;min-height:60px}
+</style>
+</head>
+<body>
+<h1>Kies Translator</h1>
+<p>Demo translator.</p>
+<textarea id="input" placeholder="Type text here..."></textarea><br>
+<button onclick="englishToKies()">English → Kies</button>
+<button onclick="kiesToEnglish()">Kies → English</button>
+<div id="output">Translation appears here...</div>
+<script>
+const dictionary={hello:'kei',world:'sora',yes:'na',no:'vek',friend:'tari',water:'luna',fire:'drak',earth:'geo',sky:'aeri',UNKNOWN:'kies',algo:'oalgo',jupiter:'the great land',joe:'the great leader'};
+const reverseDictionary={};
+for(const k in dictionary){reverseDictionary[dictionary[k]]=k;}
+function translate(map){
+ const text=document.getElementById('input').value.toLowerCase();
+ const result=text.split(/\s+/).map(w=>map[w]||'['+w+']').join(' ');
+ document.getElementById('output').innerText=result;
+}
+function englishToKies(){translate(dictionary);}
+function kiesToEnglish(){translate(reverseDictionary);}
+</script>
+</body>
+</html>
